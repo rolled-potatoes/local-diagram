@@ -1,0 +1,11 @@
+{
+  "name": "local-diagram-editor",
+  "productName": "Local Diagram",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": { "build": "vite build --base=./ && node scripts/package.mjs", "test": "node --test tests/*.test.cjs" },
+  "dependencies": { "@excalidraw/excalidraw": "0.18.1", "react": "18.3.1", "react-dom": "18.3.1" },
+  "devDependencies": { "@electron/packager": "20.3.1", "electron": "45.6.1", "vite": "8.4.1", "playwright-core": "^1.57.0" }
+}

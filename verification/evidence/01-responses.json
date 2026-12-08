@@ -1,0 +1,70 @@
+[
+  {
+    "url": "diagram://editor/index.html",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/index-D21A9r7O.js",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/editor-Cc0F2Amn.js",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/editor-5YDtadcR.css",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/Assistant-Regular-DVxZuzxb.woff2",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/Assistant-Medium-DrcxCXg3.woff2",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/Assistant-Bold-gm-uSS1B.woff2",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/file-open-002ab408-BHUWm0Sh.js",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/directory-open-4ed118d0-1i309Asm.js",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/file-save-745eba88-Bwdfz6OZ.js",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/ko-KR-MTYHY66A-DmWg_7cf.js",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/assets/roundRect-D01gJrlt.js",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/fonts/Xiaolai/Xiaolai-Regular-5572b3513ba8df57a3d5d7303ee6b11b.woff2",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/fonts/Xiaolai/Xiaolai-Regular-761d05e3cd968cf574166867998ef06a.woff2",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/fonts/Xiaolai/Xiaolai-Regular-c1f94158256bb1f3bf665b053d895af9.woff2",
+    "status": 200
+  },
+  {
+    "url": "diagram://editor/fonts/Xiaolai/Xiaolai-Regular-b96d9226ce77ec94ceca043d712182e6.woff2",
+    "status": 200
+  }
+]

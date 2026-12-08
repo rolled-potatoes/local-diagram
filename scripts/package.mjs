@@ -1,0 +1,26 @@
+import { packager } from '@electron/packager';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import os from 'node:os';
+
+const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+const staging = await mkdtemp(path.join(os.tmpdir(), 'local-diagram-build-'));
+try {
+  await cp('dist', path.join(staging, 'dist'), { recursive: true });
+  await cp('node_modules/@excalidraw/excalidraw/dist/prod/fonts', path.join(staging, 'dist/fonts'), { recursive: true });
+  await cp('desktop', path.join(staging, 'desktop'), { recursive: true });
+  const { name, productName, version, main } = pkg;
+  await writeFile(path.join(staging, 'package.json'), JSON.stringify({ name, productName, version, main }));
+  const [out] = await packager({ dir: staging, name: productName, out: 'release', platform: 'darwin', arch: 'arm64',
+    electronVersion: pkg.devDependencies.electron, appBundleId: 'local.planning.diagram-editor', overwrite: true, prune: false,
+    extendInfo: { CFBundleDocumentTypes: [{ CFBundleTypeName: 'Excalidraw 도식', CFBundleTypeRole: 'Editor',
+      LSHandlerRank: 'Alternate', LSItemContentTypes: ['com.excalidraw.scene'] }],
+      UTImportedTypeDeclarations: [{ UTTypeIdentifier: 'com.excalidraw.scene', UTTypeDescription: 'Excalidraw scene',
+        UTTypeConformsTo: ['public.json'], UTTypeTagSpecification: { 'public.filename-extension': ['excalidraw'] } }] } });
+  const appPath = path.join(out, productName + '.app');
+  execFileSync('codesign', ['--force', '--deep', '--sign', '-', appPath], { stdio: 'inherit' });
+  console.log(appPath);
+} finally {
+  await rm(staging, { recursive: true, force: true });
+}

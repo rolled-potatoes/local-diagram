@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Local Diagram</title>
+</head>
+<body>
+  <header>
+    <div id="file"><strong id="name">제목 없음</strong><span id="state">새 문서</span></div>
+    <div id="location"></div>
+    <nav aria-label="파일"><button data-command="new">새 도식</button><button data-command="open">열기</button><button data-command="save">저장</button></nav>
+  </header>
+  <main id="canvas" aria-label="도식 편집기"></main>
+  <output id="notice" role="status"></output>
+  <dialog aria-labelledby="question"><h2 id="question"></h2><p id="detail"></p><div id="answers"></div></dialog>
+  <script type="module" src="/src/start.js"></script>
+</body>
+</html>

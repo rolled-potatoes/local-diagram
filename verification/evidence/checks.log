@@ -1,0 +1,15 @@
+1 PASS packaged offline renderer reload, Cmd+N, R/A/T, embedded SVG, Cmd+S native panel. /private/tmp/local-diagram-verified.zcJLSC/기획 도식.excalidraw
+2 PASS native Cmd+O panel, running open -a, Korean/space filenames.
+3 PASS Cmd+Z, selected shape Delete, disk retained, Chromium Hangul composition and R during composition, persisted elements/positions/bindings/image.
+4 PASS focus reload, external label and local rectangle, all prior bindings and image verified on disk.
+5 PASS conflict cancel byte equality and dirty canvas, separate copy reopened, disk reload cancelled then confirmed.
+6 PASS new/open/close/quit cancel, save-then-replace, malformed document, real EACCES at selected destination, moved file saved separately.
+7 PASS cancel and immutable-file failure; only target removed. Finder indexed Trash after first lookup; restored target via Finder, compared neighbor bytes, reopened restored scene.
+3 macOS physical-key-code sequence in text field produced "한글"
+6 PASS close stays open on EACCES; after permission restored, save persists before process exit.
+6 PASS quit stays open on EACCES; after permission restored, save persists before process exit.
+03 PASS independent official Excalidraw component in Chrome loaded 03-편집 결과.excalidraw; IDs, bounds, labels, both bindings and image data match.
+04 PASS independent official Excalidraw component in Chrome loaded 04-교환 결과.excalidraw; IDs, bounds, labels, both bindings and image data match.
+1/2/3 PASS Finder launch; cold and warm open -a; actual Finder File > Open With cold and warm; AXDocument file URLs verified including edited scene.
+4 PASS reopen same absolute path reloads external label, macOS Cmd+S key code under Korean input source writes both edits.
+1 PASS fresh-profile cold start with Chromium network routed to closed loopback proxy (net::ERR_PROXY_CONNECTION_FAILED); drew shape and Korean label and saved via native panel.

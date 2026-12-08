@@ -1,0 +1,25 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const {write, read} = require('../desktop/files.cjs');
+test('stale, missing and concurrently created files keep their bytes', async t => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(),'diagram-files-'));
+  t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+  const file = path.join(dir,'기획 도식.excalidraw');
+  const old = Buffer.from('original'), edited = Buffer.from('new bytes');
+  assert.equal(await write(file,null,old),true);
+  assert.equal(await write(file,null,edited),false);
+  assert.equal(await write(file,Buffer.from('stale'),edited),false);
+  assert.deepEqual(await read(file),old);
+  await fs.chmod(file,0o640);
+  assert.equal(await write(file,old,edited),true);
+  assert.equal((await fs.stat(file)).mode & 0o777,0o640);
+  assert.deepEqual(await read(file),edited);
+  await fs.unlink(file);
+  assert.equal(await write(file,old,edited),false);
+  const results = await Promise.all([write(file,null,old),write(file,null,edited)]);
+  assert.equal(results.filter(Boolean).length,1);
+  assert.deepEqual(await fs.readdir(dir),[path.basename(file)]);
+});
