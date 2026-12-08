@@ -1,0 +1,50 @@
+{
+  "executions": [
+    {
+      "pid": 64611,
+      "execPath": "/Applications/Local Diagram.app/Contents/MacOS/Local Diagram",
+      "version": "1.0.0",
+      "arch": "arm64",
+      "electron": "45.6.1",
+      "time": "2026-12-08T04:17:18.398Z"
+    },
+    {
+      "pid": 64691,
+      "execPath": "/Applications/Local Diagram.app/Contents/MacOS/Local Diagram",
+      "version": "1.0.0",
+      "arch": "arm64",
+      "electron": "45.6.1",
+      "time": "2026-12-08T04:17:24.125Z"
+    }
+  ],
+  "saved": {
+    "path": "/private/tmp/local-diagram-dmg.O0oThM/설치본 검증.excalidraw",
+    "sha256": "aa5d8a35ebd27668c77393bd2afe5c99e324ac68d8bec9c99e683234fdeea5dd",
+    "type": "excalidraw",
+    "version": 2
+  },
+  "reopenedPath": "/private/tmp/local-diagram-dmg.O0oThM/설치본 검증.excalidraw",
+  "reopenedElements": [
+    {
+      "id": "yrOb6vgoYQUF1KtLWjA9V",
+      "type": "rectangle",
+      "x": 300,
+      "y": 178.5,
+      "width": 230,
+      "height": 130
+    },
+    {
+      "id": "FsQtlZToUO0u35dh5htF9",
+      "type": "text",
+      "x": 610,
+      "y": 238.5,
+      "width": 111.7999267578125,
+      "height": 25,
+      "text": "설치본 재열기"
+    }
+  ],
+  "copy": {
+    "path": "/private/tmp/local-diagram-dmg.O0oThM/다시 연 도식.excalidraw",
+    "sha256": "1b867037469bbb1ff048638d48ccea42cd0e755ac160b2a0b31c8c310b421528"
+  }
+}

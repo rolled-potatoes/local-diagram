@@ -3,6 +3,7 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
+import { createDmg } from './dmg.mjs';
 
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 const staging = await mkdtemp(path.join(os.tmpdir(), 'local-diagram-build-'));
@@ -21,6 +22,7 @@ try {
   const appPath = path.join(out, productName + '.app');
   execFileSync('codesign', ['--force', '--deep', '--sign', '-', appPath], { stdio: 'inherit' });
   console.log(appPath);
+  await createDmg(appPath, productName, version);
 } finally {
   await rm(staging, { recursive: true, force: true });
 }
