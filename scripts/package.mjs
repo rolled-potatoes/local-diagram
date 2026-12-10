@@ -14,7 +14,11 @@ try {
   await cp('node_modules/@excalidraw/excalidraw/dist/prod/fonts', path.join(staging, 'dist/fonts'), { recursive: true });
   await cp('desktop', path.join(staging, 'desktop'), { recursive: true });
   const icon = await createIcns('assets/icon.png', iconWork);
-  const { name, productName, version, main } = pkg;
+  const { name, productName, main } = pkg;
+  const version = process.env.LOCAL_DIAGRAM_BUILD_VERSION ?? pkg.version;
+  if (!/^1\.0\.[1-9][0-9]*$/.test(version) && version !== pkg.version) {
+    throw new Error('Invalid Local Diagram release version');
+  }
   await writeFile(path.join(staging, 'package.json'), JSON.stringify({ name, productName, version, main }));
   const [out] = await packager({ dir: staging, name: productName, out: 'release', platform: 'darwin', arch: 'arm64',
     electronVersion: pkg.devDependencies.electron, icon, appBundleId: 'local.planning.diagram-editor', overwrite: true, prune: false,

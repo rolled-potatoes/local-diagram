@@ -1,0 +1,89 @@
+name: macOS arm64 DMG
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.event.deleted == false
+    runs-on: macos-15
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.1'
+          architecture: arm64
+          package-manager-cache: false
+      - name: Install, test, and build
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -m)" = arm64
+          test "$(node --version)" = v24.22.1
+          export LOCAL_DIAGRAM_BUILD_VERSION="$(node scripts/release-version.mjs "$GITHUB_SHA")"
+          test -n "$LOCAL_DIAGRAM_BUILD_VERSION"
+          npm ci
+          npm test
+          npm run build
+          name="Local-Diagram-$LOCAL_DIAGRAM_BUILD_VERSION-arm64.dmg"
+          scripts/verify-dmg.sh "release/$name" "$LOCAL_DIAGRAM_BUILD_VERSION"
+          mkdir -p release-artifact
+          cp "release/$name" release-artifact/
+          node scripts/publish-release.mjs record release-artifact >> "$GITHUB_STEP_SUMMARY"
+      - name: Check for this run's original build artifact
+        if: github.event_name == 'push'
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            -f name=macos-arm64 -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: github.event_name == 'push' && steps.artifact.outputs.count == '0'
+        with:
+          name: macos-arm64
+          path: release-artifact/
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: local-diagram-stable-publish
+      queue: max
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: macos-arm64
+          path: release-artifact/
+      - name: Verify draft and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/publish-release.mjs publish release-artifact >> "$GITHUB_STEP_SUMMARY"
