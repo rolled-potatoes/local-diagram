@@ -3,9 +3,10 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const disk = require('./files.cjs');
+const { editorOrigin, allowClipboardWrite } = require('./clipboard-permissions.cjs');
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'diagram', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
-const origin = 'diagram://editor';
+const origin = editorOrigin;
 const filters = [{ name: 'Excalidraw 도식', extensions: ['excalidraw'] }];
 let win, ready = false, busy = false, closing = false, requestID = 0;
 let file = null, original = null;
@@ -207,7 +208,10 @@ app.whenReady().then(async () => {
     return net.fetch(pathToFileURL(target).href);
   });
   session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_details, done) => done({ cancel: true }));
-  session.defaultSession.setPermissionRequestHandler((_contents, _permission, reply) => reply(false));
+  session.defaultSession.setPermissionCheckHandler((contents, permission, requestingOrigin, details) =>
+    allowClipboardWrite({ contents, trustedContents: win?.webContents, permission, requestingOrigin, details }));
+  session.defaultSession.setPermissionRequestHandler((contents, permission, reply, details) =>
+    reply(allowClipboardWrite({ contents, trustedContents: win?.webContents, permission, details })));
   win = new BrowserWindow({ width: 1200, height: 800, minWidth: 720, minHeight: 500, backgroundColor: '#ffffff',
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), sandbox: true, contextIsolation: true, nodeIntegration: false, backgroundThrottling: false } });
   // Excalidraw also handles Cmd+S and Cmd+O. Route document shortcuts before
