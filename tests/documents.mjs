@@ -110,15 +110,15 @@ try {
   await shot(page,'05-discarded');
   await log('5 PASS conflict cancel byte equality and dirty canvas, separate copy reopened, disk reload cancelled then confirmed.');
   await box();
-  for (const action of [()=>key('n'),()=>key('w'),()=>app.evaluate(({app})=>{app.quit();}),()=>exec('open',['-a',appPath,sample])]) {
+  for (const action of [()=>key('w'),()=>app.evaluate(({app})=>{app.quit();})]) {
     await action(); await title('변경 사항을 저장할까요?'); await choice(page,'취소'); await idle(); await state(page,'미저장');
   }
-  await key('n'); await choice(page,'저장'); await state(page,'새 문서'); await idle();
+  await key('w'); await choice(page,'저장'); await current(page, working); await idle();
   assert.equal((await read(copy)).elements.length,local.elements.length+1);
   await openOS(copy);
   const broken=location('깨진 장면.excalidraw');
   await fs.writeFile(broken,'{broken');
-  await box(); await exec('open',['-a',appPath,broken]); await choice(page,'폐기');
+  await box(); await exec('open',['-a',appPath,broken]);
   await title('파일 작업을 완료하지 못했습니다');
   assert((await page.locator('#detail').innerText()).normalize().includes('깨진 장면'));
   await shot(page,'06-invalid'); await choice(page,'확인'); await idle(); await current(page,copy); await state(page,'미저장');
@@ -144,7 +144,7 @@ try {
   await choosePath(rescued); await key('s'); await title('현재 경로에서 파일을 찾을 수 없습니다');
   await choice(page,'다른 이름으로 저장…'); await panel(); await current(page,rescued); await idle();
   assert.equal((await read(rescued)).elements.length,(await read(moved)).elements.length+1);
-  await log('6 PASS new/open/close/quit cancel, save-then-replace, malformed document, real EACCES at selected destination, moved file saved separately.');
+  await log('6 PASS tab close and quit cancel, save before closing tab, malformed document, real EACCES at selected destination, moved file saved separately.');
   const base='휴지통 검증 '+path.basename(dir);
   const trashTarget=location(base+'.excalidraw'), neighbor=location(base+' 2.excalidraw');
   await fs.copyFile(sample,trashTarget); await fs.copyFile(sample,neighbor);
@@ -158,7 +158,7 @@ try {
     assert((await page.locator('#detail').innerText()).normalize().includes(path.basename(trashTarget)));
     await shot(page,'07-failed'); await choice(page,'확인'); await idle();
   } finally { await exec('chflags',['nouchg',trashTarget]); }
-  await trash(); await choice(page,'편집 폐기 및 이동'); await state(page,'새 문서');
+  await trash(); await choice(page,'편집 폐기 및 이동'); await current(page, rescued); await idle();
   await assert.rejects(fs.access(trashTarget),{code:'ENOENT'}); await fs.access(neighbor);
   await exec('osascript',['-e','on run argv','-e','set n to item 1 of argv','-e','set dest to POSIX file (item 2 of argv) as alias','-e','tell application "Finder"','-e','repeat 50 times','-e','if exists item n of trash then exit repeat','-e','delay 0.1','-e','end repeat','-e','move (item n of trash) to dest','-e','end tell','-e','end run',path.basename(trashTarget),dir]);
   assert.deepEqual(await fs.readFile(trashTarget),await fs.readFile(neighbor));

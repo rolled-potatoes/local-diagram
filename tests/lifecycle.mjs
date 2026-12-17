@@ -1,4 +1,4 @@
-import {launch,dir,key,exec,draw,choice,state,current,log,read,shot,appPath,sleep} from './harness.mjs';
+import {launch,dir,exec,draw,choice,state,current,log,read,shot,appPath,sleep} from './harness.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -36,7 +36,10 @@ for (const action of ['close','quit']) {
       await page.keyboard.press('Escape');
     }
     await draw(page,'r',390,610,475,655); await state(page,'미저장');
-    const close=()=>action==='close'?key('w'):app.evaluate(({app})=>{app.quit();});
+    const close = () => app.evaluate(({ app, BrowserWindow }, action) => {
+      if (action === 'close') BrowserWindow.getAllWindows()[0].close();
+      else app.quit();
+    }, action);
     await fs.chmod(folder,0o555);
     await close(); await choice(page,'저장');
     await page.locator('dialog[open]').getByText('파일 작업을 완료하지 못했습니다').waitFor();
