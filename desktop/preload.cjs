@@ -2,7 +2,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('desktop', {
   ready: () => ipcRenderer.send('editor-ready'),
-  command: (name) => ipcRenderer.send('document-command', name),
+  command: (name, id) => ipcRenderer.send('document-command', name, id),
   onRequest: (listener) => ipcRenderer.on('editor-request', async (_event, id, name, args) => {
     try {
       ipcRenderer.send('editor-response', id, { value: await listener(name, ...args) });
