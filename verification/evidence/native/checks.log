@@ -1,0 +1,15 @@
+1 PASS cold launch through open -a with a Korean/space filename; window title "00-Finder 열기.excalidraw — Local Diagram"; clean Cmd+Q quit.
+2 PASS bundled-only resources [], fonts ["Assistant"]; remote fetch blocked; R drag, 2-Set Korean key codes produced 한글 and Cmd+S during composition started no save; image tool inserted a PNG through the native open panel; Cmd+S native panel saved rectangle, text and image.
+3 PASS running-app open -a added a tab; rectangle and Hangul label saved in place; original IDs, bounds, bindings and image data kept.
+4 PASS Cmd+O native open panel added a tab, a cancelled panel changed nothing; Cmd+W on an unsaved tab asked first, cancel kept it, discard closed it without writing.
+4b PASS an in-page download link was saved through the native save panel with the exact bytes.
+5 PASS focus reloaded the external label change with a notice; a local rectangle was saved on top of it.
+6 PASS conflict cancel kept the external bytes and the unsaved canvas; my edits went to a separate copy while the external file stayed byte-equal.
+7 PASS trash cancel kept the file; confirm moved only the selected file to the Trash; restored through Finder with matching bytes.
+8 PASS Copy as PNG wrote an image to the clipboard: «class PNGf», 40201, «class AVIF», 9818, «class 8BPS», 189200, GIF picture, 1128
+9 PASS malformed document showed its path in an error and left the open tabs unchanged.
+10 PASS EACCES on save showed the error, kept disk bytes and the unsaved canvas; the save succeeded after restoring permissions.
+11 PASS Cmd+Q with unsaved edits asked first; cancel kept the app running; discard quit with exit code 0.
+12 PASS killing the WebContent process showed "편집기 프로세스가 종료되었습니다" and the app quit with exit code 0.
+03 PASS independent official Excalidraw component in Chrome loaded 03-편집 결과.excalidraw; IDs, bounds, labels, both bindings and image data match.
+04 PASS independent official Excalidraw component in Chrome loaded 04-교환 결과.excalidraw; IDs, bounds, labels, both bindings and image data match.

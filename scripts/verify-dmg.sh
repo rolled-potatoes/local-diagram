@@ -21,12 +21,16 @@ bundle_version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "
 executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$plist")
 icon=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIconFile' "$plist")
 arch=$(lipo -archs "$app/MacOS/$executable")
-package_version=$(node --input-type=module -e '
-  import { extractFile } from "@electron/asar";
-  console.log(JSON.parse(extractFile(process.argv[1], "package.json")).version);
-' "$app/Resources/app.asar")
+build_version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$plist")
 test "$bundle_version" = "$version"
-test "$package_version" = "$version"
+test "$build_version" = "$version"
+test -f "$app/Resources/dist/index.html"
+codesign --verify --deep --strict "$mount/Local Diagram.app"
+# The test-only automation channel must never ship.
+if strings "$app/MacOS/$executable" | grep -F "AUTOMATION " >/dev/null; then
+  echo "Release build contains the test automation channel" >&2
+  exit 1
+fi
 test "$arch" = arm64
 
 case "$icon" in
@@ -38,5 +42,5 @@ for size in 128 256 512; do
   sips -z "$size" "$size" assets/icon.png --out "$work/expected.png" >/dev/null
   swift scripts/compare-icon-pixels.swift "$work/expected.png" "$work/actual.iconset/icon_${size}x${size}.png"
 done
-printf 'Bundle %s / package %s / executable %s / registered icon %s\n' \
-  "$bundle_version" "$package_version" "$arch" "$icon"
+printf 'Bundle %s / build %s / executable %s / registered icon %s\n' \
+  "$bundle_version" "$build_version" "$arch" "$icon"
