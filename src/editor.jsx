@@ -12,7 +12,8 @@ const sessions = new Map([[1, { scene: {} }]]);
 let activeID = 1;
 let filePath = null, activeTitle = '제목 없음';
 let api, generation = 0, timer, focusTabs;
-const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+// A hidden or minimized window may pause animation frames; never wait on them indefinitely.
+const frame = () => new Promise(resolve => { requestAnimationFrame(resolve); setTimeout(resolve, 100); });
 const actions = { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, clearCanvas: false };
 
 function snapshot() {
